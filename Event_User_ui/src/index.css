@@ -1,0 +1,894 @@
+/* ==================================== */
+/* 1. Global Setup & CSS Variables */
+/* ==================================== */
+:root {
+    --primary-color: #ff6f61; /* Soft Coral/Dreamy Pink */
+    --secondary-color: #1f3a93; /* Deep Blue/Professional */
+    --text-color: #444;
+    --light-bg: #f8f8f8;
+    --white: #ffffff;
+    --transition-speed: 0.4s;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* ==================================== */
+/* 2. Section Container & Background */
+/* ==================================== */
+.about-box {
+    padding: 60px 0; /* Add top and bottom padding */
+    background: var(--light-bg);
+    overflow: hidden; /* Clear floats and manage animations */
+}
+
+/* The inner container for padding/alignment */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ==================================== */
+/* 3. Title Styling & Animation */
+/* ==================================== */
+.title-box {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 10px;
+    /* Animation: Fade in and slide up */
+    animation: fadeInUp 1s ease-out;
+}
+
+.title-box h2 {
+    font-size: 2.5rem; /* Larger font size */
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.title-box h2 span {
+    color: var(--primary-color);
+}
+
+/* Underline effect for the title */
+.title-box h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+    transition: width var(--transition-speed) ease;
+}
+
+.title-box:hover h2::after {
+    width: 100px; /* Expand underline on hover */
+}
+
+/* ==================================== */
+/* 4. About Main Info Layout (Flexbox) */
+/* ==================================== */
+.about-main-info {
+    display: flex;
+    gap: 30px; /* Space between text and image columns */
+    margin-bottom: 50px;
+    align-items: center; /* Vertically align items in the center */
+}
+
+/* Reverse the order of the second row */
+.about-main-info:nth-child(2) {
+    flex-direction: row-reverse;
+}
+
+/* Column general styling */
+.col-lg-8, .col-lg-4 {
+    padding: 15px; /* Add some internal padding */
+    box-sizing: border-box;
+    /* Initial state for fade-in animation */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--transition-speed) ease-out, transform var(--transition-speed) ease-out;
+}
+
+/* Animation on scroll (assuming you'd use a JS library for this, 
+   but this sets the final state) */
+.col-lg-8, .col-lg-4 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================================== */
+/* 5. Paragraph Styling */
+/* ==================================== */
+.about-main-info p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-top: 0;
+    padding: 15px;
+    background: var(--white);
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow var(--transition-speed) ease;
+}
+
+.about-main-info p:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================================== */
+/* 6. Image Styling & Animation */
+/* ==================================== */
+.about-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px; /* Rounded corners */
+    object-fit: cover;
+    aspect-ratio: 4/3; /* Maintain a consistent aspect ratio */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    /* Animation: Zoom effect on hover */
+    transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease;
+}
+
+.about-img:hover img {
+    transform: scale(1.03); /* Subtle zoom */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================================== */
+/* 7. Keyframe Animations */
+/* ==================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================== */
+/* 8. Mobile Responsiveness (Media Queries) */
+/* ==================================== */
+
+/* For devices up to 768px (like tablets and phones) */
+@media (max-width: 768px) {
+    .about-box {
+        padding: 40px 0;
+    }
+
+    .title-box h2 {
+        font-size: 2rem;
+    }
+
+    /* Stack the content for mobile by resetting flex properties */
+    .about-main-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-main-info:nth-child(2) {
+        flex-direction: column; /* Ensure the reverse is also stacked */
+    }
+
+    /* Reset the column widths to take full space */
+    .col-lg-8, .col-lg-4, .col-md-6, .col-sm-12 {
+        width: 100%;
+        margin-bottom: 20px; /* Add space between stacked elements */
+    }
+
+    /* On mobile, place the image first in the first row */
+    .about-main-info:nth-child(1) .col-lg-8 {
+        order: 2; /* Text goes second */
+    }
+    .about-main-info:nth-child(1) .col-lg-4 {
+        order: 1; /* Image goes first */
+    }
+    
+    /* On mobile, place the image first in the second row */
+    .about-main-info:nth-child(2) .col-lg-8 {
+        order: 2; /* Text goes second */
+    }
+    .about-main-info:nth-child(2) .col-lg-4 {
+        order: 1; /* Image goes first */
+    }
+
+    .about-main-info p {
+        border-left: none;
+        border-top: 5px solid var(--primary-color);
+        text-align: left;
+    }
+
+}
+
+/* For very small devices (like small phones) */
+@media (max-width: 480px) {
+    .about-box {
+        padding: 30px 0;
+    }
+
+    .title-box h2 {
+        font-size: 1.7rem;
+    }
+    .about-main-info p {
+        font-size: 1rem;
+    }
+}
+
+
+
+
+
+
+/* ==================================== */
+/* 1. Global Setup & CSS Variables */
+/* ==================================== */
+:root {
+    --primary-color: #ff6f61; /* Soft Coral/Dreamy Pink */
+    --secondary-color: #1f3a93; /* Deep Blue/Professional */
+    --text-color: #444;
+    --light-bg: #f8f8f8;
+    --dark-bg: #f1f1f1;
+    --white: #ffffff;
+    --transition-speed: 0.4s;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Base Container Styling */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Base Title Styling (Reused across sections) */
+.title-box {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 10px;
+    animation: fadeInUp 1s ease-out; /* Applied to all main titles */
+}
+
+.title-box h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.title-box h2 span {
+    color: var(--primary-color);
+}
+
+.title-box h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+    transition: width var(--transition-speed) ease;
+}
+
+.title-box:hover h2::after {
+    width: 100px;
+}
+
+/* ==================================== */
+/* 2. Home Slider Styling (#home) */
+/* ==================================== */
+.ulockd-home-slider {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    overflow: hidden;
+}
+
+/* Base Slider Styles (Assuming PogoSlider or similar) */
+.pogoSlider-slide {
+    background-size: cover !important;
+    background-position: center center !important;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Add a dark overlay for better text contrast */
+.pogoSlider-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.lbox-caption {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 80%;
+}
+
+.lbox-details h1 {
+    color: var(--white);
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    animation: zoomIn 1s ease-out; /* Animation for text */
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ==================================== */
+/* 3. About Section (#about) - Reusing previous styles */
+/* ==================================== */
+.about-box {
+    padding: 80px 0;
+    background: var(--light-bg);
+    overflow: hidden;
+}
+
+.about-main-info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 50px;
+    align-items: center;
+    /* Styles for column animation will be handled by utility classes */
+}
+
+.about-main-info:nth-child(2) {
+    flex-direction: row-reverse;
+}
+
+.about-main-info p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    padding: 20px;
+    background: var(--white);
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: all var(--transition-speed) ease;
+}
+
+.about-main-info p:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.about-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease;
+}
+
+.about-img:hover img {
+    transform: scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================================== */
+/* 4. Gallery Section (#gallery) */
+/* ==================================== */
+.gallery-box {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.popup-gallery {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    /* Responsive Grid Layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.popup-gallery li {
+    position: relative;
+    overflow: hidden;
+}
+
+.popup-gallery li img {
+    width: 100%;
+    height: 250px; /* Fixed height for uniformity */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 111, 97, 0.8); /* Primary color with transparency */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.overlay i {
+    color: var(--white);
+    font-size: 2rem;
+    transform: scale(0.5);
+    transition: transform 0.3s ease;
+}
+
+/* Gallery Hover Effect */
+.popup-gallery li:hover .overlay {
+    opacity: 1;
+}
+
+.popup-gallery li:hover img {
+    transform: scale(1.1); /* Zoom effect on hover */
+}
+
+.popup-gallery li:hover .overlay i {
+    transform: scale(1);
+}
+
+/* ==================================== */
+/* 5. Events Section (#events) */
+/* ==================================== */
+.events-box {
+    padding: 80px 0;
+    background: var(--dark-bg);
+}
+
+.event-inner {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-inner:hover {
+    transform: translateY(-10px); /* Lift up effect on hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.event-img img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.event-inner h2 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin: 0 15px 10px;
+}
+
+.event-inner p {
+    font-size: 1rem;
+    color: var(--text-color);
+    padding: 0 15px;
+    text-align: center;
+}
+
+/* Ensure columns wrap correctly using flex for responsiveness */
+.events-box .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.events-box .col-lg-4, .events-box .col-md-6 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* ==================================== */
+/* 6. Contact Section (#contact) */
+/* ==================================== */
+.contact-box {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.contact-block {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--light-bg);
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control, .custom-select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus, .custom-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(255, 111, 97, 0.5);
+    outline: none;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.submit-button {
+    margin-top: 30px;
+}
+
+.btn-common {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.btn-common:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* ==================================== */
+/* 7. Keyframe Animations */
+/* ==================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==================================== */
+/* 8. Mobile Responsiveness (Media Queries) */
+/* ==================================== */
+
+/* Tablet & Mobile Layout Adjustments (Max Width 991px for LG columns) */
+@media (max-width: 991px) {
+    .title-box h2 {
+        font-size: 2.2rem;
+    }
+
+    /* Slider Text Size */
+    .lbox-details h1 {
+        font-size: 3rem;
+    }
+
+    /* ABOUT section stacking */
+    .about-main-info {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .about-main-info:nth-child(2) {
+        flex-direction: column; /* Ensure the reverse row stacks correctly */
+    }
+
+    /* Reorder image/text for mobile readability (image first, then text) */
+    .about-main-info .col-lg-8, .about-main-info .col-lg-4 {
+        width: 100%;
+    }
+    .about-main-info:nth-child(1) .col-lg-8 { order: 2; }
+    .about-main-info:nth-child(1) .col-lg-4 { order: 1; }
+    .about-main-info:nth-child(2) .col-lg-8 { order: 2; }
+    .about-main-info:nth-child(2) .col-lg-4 { order: 1; }
+
+
+    .about-main-info p {
+        text-align: left;
+        border-left: none;
+        border-top: 5px solid var(--primary-color);
+    }
+
+    /* Event Section Columns */
+    .events-box .col-lg-4 {
+        margin-bottom: 30px;
+    }
+}
+
+/* Mobile Layout Adjustments (Max Width 767px for MD columns) */
+@media (max-width: 767px) {
+    .about-box, .gallery-box, .events-box, .contact-box {
+        padding: 50px 0;
+    }
+
+    .lbox-details h1 {
+        font-size: 2rem;
+    }
+
+    .title-box h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Gallery Grid Adjustment for small screens */
+    .popup-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .event-inner h2 {
+        font-size: 1.3rem;
+    }
+
+    .btn-common {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+}
+
+
+
+/* Gallery Section Styles */
+.gallery-box {
+  padding: 60px 0;
+  background-color: #f9f9f9;
+}
+
+.title-box h2 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #007bff;
+  text-align: center;
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.title-box h2::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background-color: red;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.popup-gallery {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.popup-gallery li {
+  position: relative;
+  width: 250px;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.popup-gallery li:hover {
+  transform: scale(1.05);
+}
+
+.popup-gallery img.img-fluid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.popup-gallery li:hover .overlay {
+  opacity: 1;
+}
+
+.overlay i {
+  font-size: 32px;
+  color: #fff;
+}
+
+
+
+/* Navbar Base */
+.top-header {
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.navbar {
+  padding: 15px 0;
+}
+
+.navbar-brand img {
+  max-height: 80px;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.05);
+}
+
+/* Hamburger */
+.navbar-toggler {
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+.navbar-toggler span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  background-color: #333;
+  border-radius: 2px;
+}
+
+/* Nav Links */
+.navbar-nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.navbar-nav li {
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 4px;
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #6f42c1;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #6f42c1;
+  transform: translateY(-2px);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  animation: fadeIn 0.3s ease;
+}
+
+.dropdown-item {
+  padding: 10px 20px;
+  font-weight: 500;
+  color: #333;
+  transition: background 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
+  color: #6f42c1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Slide-In */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: 999;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .navbar-collapse.slide-in {
+    transform: translateX(0);
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+  }
+}
